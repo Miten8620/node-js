@@ -1,0 +1,24 @@
+const express = require('express');
+const app = express();
+
+//Define middleware function
+
+const myFirstmiddleware = (req, res, next) =>{
+  console.log('this is middleware will run on every request');
+
+  next(); 
+};
+
+app.use(myFirstmiddleware);
+
+app.get("/", (req,res)=>{
+  res.send("Home page");
+})
+
+app.get("/about", (req,res)=>{
+  res.send("About page");
+})
+
+app.listen(3000, ()=>{
+  console.log('Server is now running on port 3000');
+});
